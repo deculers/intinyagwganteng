@@ -1,0 +1,197 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local FAKE_NAME = "TalonMidnight"
+local FAKE_DISPLAY_NAME = "Talon"
+local FAKE_USERID = 75974130
+local FAKE_HWID = "9c0f74d369a4d7f9"
+
+local mt = getrawmetatable(game)
+local oldIndex = mt.__index
+setreadonly(mt, false)
+mt.__index = function(self, key)
+    if self == LocalPlayer then
+        if key == "Name" then return FAKE_NAME end
+        if key == "DisplayName" then return FAKE_DISPLAY_NAME end
+        if key == "UserId" then return FAKE_USERID end
+        if key == "AccountAge" then return 1000 end
+    end
+    return oldIndex(self, key)
+end
+setreadonly(mt, true)
+
+if gethwid then gethwid = function() return FAKE_HWID end end
+if get_hwid then get_hwid = function() return FAKE_HWID end end
+getgenv().gethwid = function() return FAKE_HWID end
+getgenv().get_hwid = function() return FAKE_HWID end
+
+getgenv().UserId = FAKE_USERID
+getgenv().Username = FAKE_NAME
+
+print("Bypass Aktif! Terbaca sebagai: " .. FAKE_NAME .. " | ID: " .. FAKE_USERID .. " | HWID: " .. FAKE_HWID)
+
+_G.FishItConfig = {
+    ["Fishing"] = {
+        ["Instant Fishing"] = true,
+        ["Perfect Result"] = true,
+        ["Random Result"] = false,
+    },
+    ["Favorite"] = {
+        ["Auto Favorite"] = true,
+        ["Fish Name"] = {
+            "Sacred Guardian Squid",
+            { Name = "Ruby", Variant = "Gemstone" },
+        },
+    },
+    ["Selling"] = {
+        ["Auto Sell"] = true,
+        ["Auto Sell Threshold"] = "Mythic",
+        ["Auto Sell Count"] = 300,
+    },
+    ["Farming Coins"] = {
+        ["Enabled"] = false,
+        ["Target"] = 190000,
+    },
+    ["Quest"] = {
+        ["Auto Ghostfinn Rod"] = true,
+        ["Auto Element Rod"] = true,
+        ["Auto Element Ruin"] = true,
+        ["Auto Diamond Rod"] = true,
+        ["Auto Pickaxe"] = true,
+        ["Minimum Rod"] = "Starter Rod",
+    },
+    ["Event"] = {
+        ["Start Farm"] = false,
+        ["Event List"] = {
+            ["Blizzard Elemental Event"] = true,
+            ["Storm Elemental Event"] = true,
+            ["Volcano Elemental Event"] = true,
+            ["Mutant Runic Koi"] = true,
+            ["Ancient Lochness Monster"] = false,
+            ["Ghost Shark Hunt"] = false,
+            ["Shark Hunt"] = false,
+            ["Megalodon Hunt"] = false,
+            ["Dark Megalodon Hunt"] = false,
+        },
+        ["Minimum Rod"] = "Ghostfinn Rod",
+    },
+    ["Rod List"] = {
+        ["Auto Buy"] = true,
+        ["Buy List"] = {
+            "Midnight Rod",
+            "Angler Rod",
+        },
+    },
+    ["Bait List"] = {
+        ["Auto Buy"] = true,
+        ["Buy List"] = {
+            "Midnight Bait",
+            "Aether Bait",
+            "Singularity Bait",
+        },
+    },
+    ["Potions"] = {
+        ["Auto Use"] = true,
+    },
+    ["Totems"] = {
+        ["Auto Use"] = false,
+        ["Auto Buy"] = false,
+        ["Totem List"] = { "Luck Totem", "Mutation Totem" },
+        ["Quantity"] = 5,
+        ["Minimum Rod"] = "Ghostfinn Rod",
+    },
+    ["Weather"] = {
+        ["Auto Buy"] = true,
+        ["Weather List"] = { "Fog", "Storm", "Wind" },
+        ["Minimum Rod"] = "Ghostfinn Rod",
+    },
+    ["Black Market"] = {
+        ["Auto Buy"] = false,
+        ["Item List"] = {
+            "Megalodon Hunt Potion",
+            "Dark Megalodon Hunt Potion",
+            "Glacial Serpent Hunt Potion",
+            "Mutation IV Potion",
+            "Luck III Potion",
+            "Boombox Charm",
+        },
+        ["Minimum Rod"] = "Ghostfinn Rod",
+    },
+    ["Auto Trade"] = {
+        ["Enabled"] = false,
+        ["Whitelist Username"] = { "username1", "username2" },
+        ["Category Fish"] = { "Secret", "Forgotten" },
+        ["Fish Name"] = {},
+        ["Item Name"] = {
+            "Enchant Stone",
+            "Evolved Enchant Stone",
+            "Runic Enchant Stone",
+        },
+        ["Gears Name"] = {
+            "Withering Core",
+            "Tribunal Withering Core",
+        },
+    },
+    ["Enchant"] = {
+        ["Auto Enchant"] = false,
+        ["Use Evolved Stone"] = false,
+        ["Second Enchant"] = false,
+        ["Enchant List"] = {
+            "SECRET Hunter",
+            "Reeler II",
+            "Shark Hunter",
+            "Mutation Hunter III",
+            "Prismatic I",
+        },
+        ["Second Enchant List"] = {
+            "Stormhunter I",
+            "Reeler I",
+            "Prismatic I",
+            "Mutation Hunter II",
+        },
+        ["Minimum Rod"] = "Ghostfinn Rod",
+    },
+    ["Create Transcended Stone"] = {
+        ["Auto Create"] = false,
+        ["Allowed Sacrifice"] = {
+            "All",
+        },
+    },
+    ["WebHook"] = {
+        ["Auto Sending"] = true,
+        ["Link Webhook"] = "isiwebhook",
+        ["Link Webhook Quest Complete"] = "isiwebhook",
+        ["Tiers"] = {
+            "Secret",
+            "Forgotten",
+        },
+        ["Specific Fish"] = {
+            { Name = "Ruby", Variant = "Gemstone" },
+        },
+        ["Special Items"] = {
+            "Evolved Enchant Stone",
+            "Runic Enchant Stone",
+            "Withering Core",
+            "Tribunal Withering Core",
+        },
+    },
+    ["Location Rods"] = {
+        ["Kohana Volcano"] = { "Grass Rod", "Midnight Rod" },
+        ["Tropical Grove"] = { "Astral Rod" },
+        ["Treasure Room"]  = { "Element Rod", "Ghostfinn Rod", "Diamond Rod" },
+    },
+    ["Potato FPS Boost"] = {
+        ["Enabled"] = true,
+        ["Mode"] = "Smooth",
+    },
+    ["FPS Cap"] = {
+        ["Enabled"] = true,
+        ["Value"] = 8,
+    },
+    ["Hide Other Player"] = false,
+    ["Disable Fishing Animation"] = true,
+    ["Always Bright"] = false,
+}
+
+script_key = "premium_4b28439a2702f2eeed50edb18ab988bd"
+loadstring(game:HttpGet("https://limbohub.web.id/hub/kaitunfishit.lua"))()
