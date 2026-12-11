@@ -182,7 +182,7 @@ _G.FishItConfig = {
     },
     ["Potato FPS Boost"] = {
         ["Enabled"] = true,
-        ["Mode"] = "Smooth",
+        ["Mode"] = "Aggressive",
     },
     ["FPS Cap"] = {
         ["Enabled"] = true,
