@@ -159,8 +159,8 @@ _G.FishItConfig = {
     },
     ["WebHook"] = {
         ["Auto Sending"] = true,
-        ["Link Webhook"] = "isiwebhook",
-        ["Link Webhook Quest Complete"] = "isiwebhook",
+        ["Link Webhook"] = "https://discord.com/api/webhooks/1533379776532713642/SwLNH0_QE6KChyFSqTB7KOh7pjToITTFGCnDsjoWRBbASadAfhkPvPBqpCaTFSTDXlSE",
+        ["Link Webhook Quest Complete"] = "https://discord.com/api/webhooks/1533379776532713642/SwLNH0_QE6KChyFSqTB7KOh7pjToITTFGCnDsjoWRBbASadAfhkPvPBqpCaTFSTDXlSE",
         ["Tiers"] = {
             "Secret",
             "Forgotten",
