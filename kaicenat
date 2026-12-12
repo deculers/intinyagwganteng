@@ -130,7 +130,10 @@ _G.FishItConfig = {
         ["Gears Name"] = {
             "Withering Core",
             "Tribunal Withering Core",
-        },
+        },  -- Gear names; empty selects none.
+        -- Locked and protected items are excluded.
+        -- Auto-accept requires Enabled and a whitelisted sender.
+        -- 20 UUIDs per trade; stacks use repeated trades.
     },
     ["Enchant"] = {
         ["Auto Enchant"] = false,
