@@ -48,7 +48,7 @@ getgenv().getHWID = function() return FAKE_HWID end
 getgenv().UserId = FAKE_USERID
 getgenv().Username = FAKE_NAME
 
-script_key = "premium_4b28439a2702f2eeed50edb18ab988bd"
-getgenv().script_key = "premium_4b28439a2702f2eeed50edb18ab988bd"
+script_key = "premium_31b62541cf187a26451841c28083bda3aea1c2da0a389e02"
+getgenv().script_key = "premium_31b62541cf187a26451841c28083bda3aea1c2da0a389e02"
 
 loadstring(game:HttpGet("https://limbohub.web.id/loader.lua"))()
