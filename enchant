@@ -35,7 +35,7 @@ print("Bypass Aktif! Terbaca sebagai: " .. FAKE_NAME .. " | ID: " .. FAKE_USERID
         ["Use Evolved Stone"] = true,
         ["Second Enchant"] = true,
         ["Enchant List"] = {
-            "Gemstone Hunter",
+            "Gemstone Hunter I",
         },
         ["Second Enchant List"] = {
             "Cursed I",
