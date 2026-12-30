@@ -189,7 +189,7 @@ _G.FishItConfig = {
     },
     ["FPS Cap"] = {
         ["Enabled"] = true,
-        ["Value"] = 8,
+        ["Value"] = 20,
     },
     ["Hide Other Player"] = false,
     ["Disable Fishing Animation"] = true,
