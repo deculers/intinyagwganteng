@@ -118,13 +118,11 @@ _G.FishItConfig = {
         ["Minimum Rod"] = "Ghostfinn Rod",
     },
     ["Auto Trade"] = {
-        ["Enabled"] = false,
-        ["Whitelist Username"] = { "username1", "username2" },
+        ["Enabled"] = true,
+        ["Whitelist Username"] = { "AgungAndre1", "prabowodisadap8" },
         ["Category Fish"] = { "Secret", "Forgotten" },
         ["Fish Name"] = {},
         ["Item Name"] = {
-            "Enchant Stone",
-            "Evolved Enchant Stone",
             "Runic Enchant Stone",
         },
         ["Gears Name"] = {
